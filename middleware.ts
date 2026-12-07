@@ -8,7 +8,10 @@ import {
 } from '@/lib/ambassador-cookies';
 
 const PUBLIC_FILE = /\.(.*)$/;
-const SUPPORTERS_PATH = '/supporters';
+/** Unlisted pages outside the language routes: open to anyone with the link, never indexed. */
+const UNLISTED_PATHS = ['/back-freshman', '/founding-supporters'];
+const isUnlisted = (pathname: string) =>
+  UNLISTED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,14 +25,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // The supporters round: a private, invite-only page outside the language
-  // routes (joinfreshman.com/supporters?code=...). Never indexed, never in the
-  // sitemap or nav; the page itself checks the invite code with the API.
-  if (pathname === SUPPORTERS_PATH || pathname.startsWith(`${SUPPORTERS_PATH}/`)) {
+  // The supporter pages (joinfreshman.com/back-freshman and
+  // /founding-supporters): public to anyone with the link, but never indexed,
+  // and never in the sitemap or nav.
+  if (isUnlisted(pathname)) {
     const response = NextResponse.next();
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-    // The invite code is in the URL: never hand it to another site.
-    response.headers.set('Referrer-Policy', 'no-referrer');
     return response;
   }
 
@@ -49,9 +50,9 @@ export function middleware(request: NextRequest) {
   const segments = pathname.split('/').filter(Boolean);
   const firstSegment = segments[0] ?? '';
 
-  // /en/supporters?code=... (a language prefix added by hand or by habit):
-  // the page has no language routes, so send it to /supporters with the code.
-  if (isSupportedLocale(firstSegment) && segments[1] === SUPPORTERS_PATH.slice(1)) {
+  // /en/back-freshman (a language prefix added by hand or by habit): these
+  // pages have no language routes, so drop the prefix and keep the query.
+  if (isSupportedLocale(firstSegment) && isUnlisted(`/${segments.slice(1).join('/')}`)) {
     const url = request.nextUrl.clone();
     url.pathname = `/${segments.slice(1).join('/')}`;
     return NextResponse.redirect(url);
