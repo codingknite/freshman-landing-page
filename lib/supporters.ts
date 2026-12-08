@@ -33,25 +33,29 @@ export const TEAM = [
     name: 'Joel',
     role: 'CEO and founder',
     photo: '/team/joel.png',
-    line: 'Kampala. Computer science student who has spent 7 years building consumer apps. Builds Freshman day to day.',
+    location: 'Kampala',
+    line: 'Computer science student who has spent 7 years building consumer apps. Builds Freshman day to day.',
   },
   {
     name: 'Serge',
     role: 'Founding advisor',
     photo: '/team/serge.png',
-    line: 'Senegalese engineer based in Nairobi, with 15+ years in telecoms and tech across Africa.',
-  },
-  {
-    name: 'Edwina',
-    role: 'Head of growth',
-    photo: '/team/edi.png',
-    line: 'Nairobi. Background in psychology, and the voice of Freshman on social media.',
+    location: 'Nairobi',
+    line: 'Senegalese engineer with 15+ years in telecoms and tech across Africa.',
   },
   {
     name: 'Christina',
     role: 'CFO',
     photo: '/team/christina.png',
-    line: 'Copenhagen. Economist with a background in financing large capital projects.',
+    location: 'Copenhagen',
+    line: 'Economist with a background in financing large capital projects.',
+  },
+  {
+    name: 'Edwina',
+    role: 'Head of growth',
+    photo: '/team/edi.png',
+    location: 'Nairobi',
+    line: 'Background in psychology, and the voice of Freshman on social media.',
   },
 ] as const;
 
@@ -85,6 +89,8 @@ export type Pass = {
   adds: string[];
   /** "Everything in Supporter" etc. Null for the first tier. */
   includes: string | null;
+  /** Shorter name for the card button ("Get the Member pass"), when `name` is too long. */
+  buttonName?: string;
 };
 
 export const PASSES: readonly Pass[] = [
@@ -105,6 +111,7 @@ export const PASSES: readonly Pass[] = [
   {
     id: 'founding_member',
     name: 'Founding Member',
+    buttonName: 'Member',
     price: 200,
     includes: 'Everything in Insider',
     adds: [`${FOUNDING_MEMBER_PRO_MONTHS} months of Freshman Pro`],

@@ -354,7 +354,8 @@ export function Team() {
             </span>
             <p className='mt-4 text-[20px] font-bold text-swirl-950 md:text-[22px]'>{person.name}</p>
             <p className='mt-2 rounded-full bg-swirl-50 px-3 py-1 text-[13px] font-semibold text-swirl-800'>{person.role}</p>
-            <p className='mt-4 text-[15px] leading-[1.5] text-swirl-800'>{person.line}</p>
+            <p className='mt-3 text-[14px] font-semibold text-swirl-900'>📍 {person.location}</p>
+            <p className='mt-2 text-[15px] leading-[1.5] text-swirl-800'>{person.line}</p>
           </li>
         ))}
       </ul>

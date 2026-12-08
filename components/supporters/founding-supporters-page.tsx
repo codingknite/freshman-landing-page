@@ -152,7 +152,7 @@ function PassCards({ onChoose }: { onChoose: (id: PassId) => void }) {
                       : 'bg-peach-500 text-[#1c110d] hover:bg-peach-400 focus-visible:outline-white',
                   )}
                 >
-                  Get the {pass.name} pass
+                  Get the {pass.buttonName ?? pass.name} pass
                 </button>
               </div>
             );
