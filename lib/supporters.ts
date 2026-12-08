@@ -41,14 +41,14 @@ export const TEAM = [
     role: 'Founding advisor',
     photo: '/team/serge.png',
     location: 'Nairobi',
-    line: 'Senegalese engineer with 15+ years in telecoms and tech across Africa.',
+    line: 'Senegalese operator with 15+ years in telecoms and tech across Africa.',
   },
   {
     name: 'Christina',
     role: 'CFO',
     photo: '/team/christina.png',
     location: 'Copenhagen',
-    line: 'Economist with a background in financing large capital projects.',
+    line: 'MSc in International Economic Consulting. Financial consultant on large-scale infrastructure projects. Leads financial strategy and business operations.',
   },
   {
     name: 'Edwina',
